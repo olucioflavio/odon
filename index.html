@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World | Antigravity</title>
+    <meta name="description" content="A beautiful Hello World page created by Antigravity.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --bg: #0f172a;
+            --text: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(circle at top left, #1e1b4b 0%, transparent 40%),
+                        radial-gradient(circle at bottom right, #312e81 0%, transparent 40%),
+                        var(--bg);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem;
+            border-radius: 2rem;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .glow {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.5;
+            animation: pulse 4s infinite alternate;
+        }
+
+        .glow-1 { top: -20px; left: -20px; background: var(--primary); }
+        .glow-2 { bottom: -20px; right: -20px; background: var(--accent); }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            font-weight: 300;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            margin-top: 2rem;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            border: none;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        .shapes div {
+            position: absolute;
+            background: var(--border);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .shape-1 { width: 300px; height: 300px; top: -100px; right: -50px; }
+        .shape-2 { width: 200px; height: 200px; bottom: -50px; left: -50px; }
+    </style>
+</head>
+<body>
+    <div class="shapes">
+        <div class="shape-1"></div>
+        <div class="shape-2"></div>
+    </div>
+
+    <div class="container" id="main-container">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <h1>Olá, Mundo!</h1>
+        <p>Bem-vindo ao seu novo projeto. Construído com elegância e performance em mente.</p>
+        <button class="btn" onclick="celebrate()">Clique aqui</button>
+    </div>
+
+    <script>
+        function celebrate() {
+            const btn = document.querySelector('.btn');
+            btn.textContent = '🎉 Incrível!';
+            btn.style.background = 'linear-gradient(to right, #10b981, #3b82f6)';
+            
+            // Subtle feedback
+            console.log("Hello from Antigravity!");
+        }
+    </script>
+</body>
+</html>
